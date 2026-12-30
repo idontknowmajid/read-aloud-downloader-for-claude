@@ -4,3 +4,4 @@ __pycache__/
 *.bin
 *.mp3
 *.opus
+!website/sample.mp3

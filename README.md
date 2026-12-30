@@ -2,6 +2,8 @@
 
 Claude can read its replies aloud on claude.ai, but there's no download button. This Claude Code plugin adds a skill that saves that audio as an MP3.
 
+**Hear a sample: [read-aloud-downloader.pages.dev](https://read-aloud-downloader.pages.dev)**
+
 - **Same voice:** it saves the original audio, not a re-recording.
 - **Silent:** playback is muted while it works.
 - **Faster than listening:** in one test, 25 minutes of audio took about 5 minutes to download.

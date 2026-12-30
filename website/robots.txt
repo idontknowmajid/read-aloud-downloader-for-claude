@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://read-aloud-downloader.pages.dev/sitemap.xml

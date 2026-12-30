@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Aloud Downloader for Claude: save Claude's voice as an MP3</title>
+<meta name="description" content="Claude can read its replies aloud but has no download button. This free Claude Code plugin saves that audio as an MP3.">
+<link rel="canonical" href="https://read-aloud-downloader.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Read Aloud Downloader for Claude: save Claude's voice as an MP3">
+<meta property="og:description" content="Claude can read its replies aloud but has no download button. This free Claude Code plugin saves that audio as an MP3.">
+<meta property="og:url" content="https://read-aloud-downloader.pages.dev/">
+<meta property="og:image" content="https://read-aloud-downloader.pages.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><span class="name">Read Aloud Downloader for Claude</span><a href="https://github.com/idontknowmajid/read-aloud-downloader-for-claude">GitHub</a></header>
+<main>
+  <section class="intro">
+    <h1>Take Claude's voice with you</h1>
+    <p class="lead">Claude can read its replies aloud on claude.ai, but there is no download button. This free Claude Code plugin saves that audio as an MP3.</p>
+    <p class="actions"><a class="button" href="#install">Install it</a> <a href="#how">How it works</a></p>
+  </section>
+
+  <section class="player" aria-label="Sample saved with this plugin">
+    <p class="words" id="words">
+      <span data-from="0">Hello.</span>
+      <span data-from="0.87">This is the voice you hear when Claude reads a reply aloud.</span>
+      <span data-from="4.4">Close the page, and the sound goes with it.</span>
+      <span data-from="6.75">This copy stayed, so you can take it on a walk.</span>
+    </p>
+    <div class="controls">
+      <button class="play" id="play" type="button" aria-label="Play sample">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+      </button>
+      <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Position in sample" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"></div>
+    </div>
+    <p class="note">A real reply, saved with this plugin. <a href="sample.mp3" download="claude-read-aloud-sample.mp3">Download the MP3</a> (9 seconds, 114 KB)</p>
+    <audio id="audio" src="sample.mp3" preload="metadata"></audio>
+  </section>
+
+  <section>
+    <h2>Made for long replies</h2>
+    <dl class="facts">
+      <div><dt>Faster than listening</dt><dd>In one test, 25 minutes of audio took about 5 minutes to download.</dd></div>
+      <div><dt>Checked for gaps</dt><dd>It compares the length with the total Claude's server reports, and tells you if anything is missing.</dd></div>
+      <div><dt>The same voice</dt><dd>It keeps the audio Claude's site sends and converts it to MP3. Nothing is recorded through your speakers.</dd></div>
+      <div><dt>Silent</dt><dd>Playback is muted while it works, so you can carry on with something else.</dd></div>
+    </dl>
+  </section>
+
+  <section id="install">
+    <h2>Install in Claude Code</h2>
+    <p>You need <a href="https://claude.com/chrome">Claude in Chrome</a> connected to Claude Code, Chrome signed in to claude.ai, and Python 3. For MP3 files you also need <a href="https://ffmpeg.org">ffmpeg</a>; without it you get an .opus file.</p>
+    <div class="code"><pre><code>claude plugin marketplace add idontknowmajid/read-aloud-downloader-for-claude
+claude plugin install read-aloud-downloader@read-aloud-downloader</code></pre><button type="button" class="copy">Copy</button></div>
+    <p>Then paste a chat link and ask:</p>
+    <blockquote>Download the read aloud of the last message: https://claude.ai/chat/...</blockquote>
+    <p>It works with Claude Code web sessions too. The file lands in your Downloads folder.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Claude opens the chat in your Chrome and adds a small temporary script to the page.</li>
+      <li>It presses Read aloud. The script keeps a copy of the audio as it arrives and mutes the playback.</li>
+      <li>A Python script on your computer turns that copy into an MP3 and checks its length.</li>
+    </ol>
+    <p>The scripts send your audio nowhere and never read your password or cookies. Claude does see the chat page while it finds the right reply. You can <a href="https://github.com/idontknowmajid/read-aloud-downloader-for-claude/tree/main/skills/download-read-aloud/scripts">read both scripts</a> first.</p>
+  </section>
+
+  <section>
+    <h2>Before you rely on it</h2>
+    <ul>
+      <li>It is unofficial, and not made or supported by Anthropic. If claude.ai changes, it may stop working until it is updated.</li>
+      <li>It works only on chats you can open in your own account. Your plan's limits and Anthropic's terms still apply.</li>
+      <li>Using Gemini instead? There is a <a href="https://listen-downloader.pages.dev">version for Gemini</a>.</li>
+    </ul>
+  </section>
+
+  <section class="maker">
+    <h2>Built by Mohd Majid</h2>
+    <p>I build small, useful tools and websites like this one. If you have an idea or a repetitive job you want gone, tell me about it.</p>
+    <p class="actions"><a class="button" href="mailto:majid96964@gmail.com?subject=Project%20enquiry">Email me</a> <a href="https://github.com/idontknowmajid">See my other projects</a></p>
+    <p class="note">majid96964@gmail.com</p>
+  </section>
+</main>
+<footer>Free and open source under the MIT license. Claude is a trademark of Anthropic, PBC.</footer>
+<script src="app.js"></script>
+</body>
+</html>

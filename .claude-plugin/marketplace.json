@@ -1,0 +1,12 @@
+{
+  "name": "read-aloud-downloader",
+  "description": "Save Read aloud audio from claude.ai as an MP3.",
+  "owner": { "name": "read-aloud-downloader maintainers" },
+  "plugins": [
+    {
+      "name": "read-aloud-downloader",
+      "source": "./",
+      "description": "Save the Read aloud audio of any reply in your claude.ai chats as an MP3, muted and faster than playback."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "read-aloud-downloader",
+  "displayName": "Read Aloud Downloader for Claude",
+  "version": "1.0.0",
+  "description": "Save the Read aloud audio of any reply in your claude.ai chats as an MP3, muted and faster than playback.",
+  "author": { "name": "read-aloud-downloader maintainers" },
+  "license": "MIT",
+  "keywords": ["read-aloud", "text-to-speech", "audio", "mp3", "claude-in-chrome"]
+}
